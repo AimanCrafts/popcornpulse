@@ -1,190 +1,220 @@
-# PopcornPulse - Cinema Discovery & Seat Reservation Platform
+<div align="center">
 
-[![Deploy to GitHub Pages](https://github.com/AimanCrafts/popcornpulse/actions/workflows/deploy.yml/badge.svg)](https://github.com/AimanCrafts/popcornpulse/actions/workflows/deploy.yml)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-ffd700?style=flat&logo=github)](https://aimancrafts.github.io/popcornpulse/)
-[![React 19](https://img.shields.io/badge/React-19.2-61dafb?style=flat&logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7.3-646cff?style=flat&logo=vite)](https://vite.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?style=flat&logo=node.js)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.18-000000?style=flat&logo=express)](https://expressjs.com/)
+<img src="client/public/favicon.svg" width="64" height="64" alt="PopcornPulse logo" />
 
-> **Live Demo:** [https://aimancrafts.github.io/popcornpulse/](https://aimancrafts.github.io/popcornpulse/)
+# PopcornPulse
 
-PopcornPulse is a production-grade cinema experience and movie discovery platform engineered with modern web standards, layered software design patterns, and an immersive dark cinema aesthetic.
+**Cinema discovery and seat reservation platform**
 
----
+Browse what's showing, pick your exact seats on a live auditorium map, pre-order snacks, pay, and walk in with a QR ticket. Cinema staff run the whole operation from a built-in back office.
 
-## Key Platform Capabilities
+[![CI](https://github.com/AimanCrafts/popcornpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/AimanCrafts/popcornpulse/actions/workflows/ci.yml)
+![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-336791?logo=postgresql&logoColor=white)
+![Node 22+](https://img.shields.io/badge/Node.js-22%2B-5fa04e?logo=nodedotjs&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-1. **Curated Cinema Discovery & Multi-Axis Filtering**:
-   - Status categorization: Now Screening, Coming Soon, and Trending Titles.
-   - Comprehensive genre filtering across Sci-Fi, Action, Drama, Animation, Comedy, Romance, Thriller, Horror, and Adventure.
-   - Dynamic sorting by Community Pulse Score, Release Year, and Title.
-   - Full-text search across movie titles, directors, and ensemble cast.
+</div>
 
-2. **Interactive Auditorium Seat Matrix & Reservation Flow**:
-   - Realistic curved screen geometry (IMAX 70mm, Dolby Cinema, 4DX, ScreenX).
-   - Seat states: Available, Selected, Reserved/Occupied, VIP Recliner.
-   - Concurrency-safe seat validation preventing double reservations.
-   - Digital Cinema Boarding Pass generation with booking reference codes, barcode representations, auditorium information, seat allocations, and print/save capabilities.
+![PopcornPulse home page](docs/screenshots/home.png)
 
-3. **Multi-Axis Pulse Sentiment & Audience Critiques**:
-   - Film evaluation across four foundational cinematic pillars:
-     - Story & Screenplay (1-5)
-     - Visuals & Scale (1-5)
-     - Sound Design & Score (1-5)
-     - Popcorn Entertainment Factor (1-5)
-   - Weighted algorithmic Pulse Score calculation.
-   - Spoiler protection: Interactive blur overlay with click-to-reveal toggle.
-   - Verified cinephile badges and community critique upvotes.
+## Contents
 
-4. **Community Watch Parties & Cinephile Gatherings**:
-   - Thematic film events, director retrospectives, and 70mm community marathons.
-   - Real-time capacity trackers, venue credentials, and instant RSVP confirmation.
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Deployment](#deployment)
+- [API overview](#api-overview)
+- [Security](#security)
+- [License](#license)
 
-5. **Gourmet Cinema Concessions Bar**:
-   - Interactive refreshment tray with real-time quantity steppers.
-   - Menu items including artisan black truffle popcorn, craft sodas, Bavarian pretzels, smoked jalapeño nachos, and VIP Director's tasting boards.
-   - Seamless checkout integration with cinema ticket reservations.
+## Features
 
-6. **Real-Time Cinema Pulse Analytics Dashboard**:
-   - Telemetry metrics: Weekly tickets issued, aggregate audience sentiment index, auditorium utilization, and genre popularity distributions.
+### For moviegoers
 
-7. **Persistent Watchlist**:
-   - Browser-persisted personal watchlist with instant booking shortcuts and badge counters.
+- **Discover films.** Now showing and coming soon, with search by title, director or cast and filters for genre and premium format (IMAX, Dolby Cinema, 4DX, ScreenX and more).
+- **Movie pages.** Trailers, synopsis, credits, critic and audience scores, and every upcoming showtime grouped by cinema.
+- **Seat selection.** An interactive map of the actual auditorium with standard, premium, VIP recliner and wheelchair spaces, live availability and per-tier pricing.
+- **Fair seat holds.** Chosen seats are held for a few minutes during checkout. A database constraint makes double-booking impossible, even under concurrent requests.
+- **Snack bar.** Browse the menu, build a snack tray in advance and add it to your order at checkout.
+- **Checkout and tickets.** Contact details, payment, and a boarding-pass style e-ticket with a signed QR code, printable and addable to your calendar (`.ics`).
+- **Self-service cancellation.** Cancel up to 2 hours before showtime from your account.
+- **Pulse reviews.** Rate story, visuals, sound and fun. Reviewers who attended a screening get a *Verified viewer* badge. Spoilers are hidden until revealed.
+- **Watch parties.** RSVP to themed screenings and community events with a party size.
+- **Account.** Bookings, watchlist, reviews, RSVPs, active sessions, password change, data export and account deletion.
+- **Comfort.** A "dim the lights" mode, full keyboard support, screen-reader labels, reduced-motion and high-contrast support, and a responsive layout from phones to wide screens.
 
-8. **Auditorium Ambience Mode (Dim Lights)**:
-   - Interactive light switch in the navigation header that dims auditorium lighting to focus viewer attention on the silver screen.
+### For cinema staff and admins (`/admin`)
 
-9. **Embedded 4K Trailer Theater**:
-   - Seamless modal overlay to stream official theatrical trailers without leaving the catalog.
+- **Dashboard.** Revenue, tickets sold, occupancy, top films, genre and format mix, plus upcoming screenings.
+- **Check-in.** Scan or type a ticket code to admit guests; duplicate scans are rejected.
+- **Operations.** Manage bookings (with refunds and cancellation reasons), showtimes (with overlap protection and one-click weekly scheduling), films, cinemas, auditorium seat layouts, the snack menu, events and review moderation.
+- **People and audit.** Role management (customer, staff, admin), account locks, and an append-only audit log of every privileged action.
 
----
+## Screenshots
 
-## Project Structure
+| Seat selection | Snack bar |
+|---|---|
+| ![Seat selection](docs/screenshots/seat-selection.png) | ![Snack bar](docs/screenshots/snack-bar.png) |
+| **Movies** | **Pulse reviews** |
+| ![Movies](docs/screenshots/movies.png) | ![Reviews](docs/screenshots/reviews.png) |
+| **Back office** | **Mobile** |
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | <img src="docs/screenshots/mobile.png" width="260" alt="Mobile home page" /> |
 
-```
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Web client | React 19, React Router 7, TanStack Query 5, Vite 7, hand-written CSS (no UI framework), self-hosted Poppins font |
+| API | Node.js 22+, Express 5, Zod 4 validation, Pino structured logging, Helmet, express-rate-limit, Nodemailer |
+| Database | PostgreSQL 18 with raw parameterised SQL (`pg`), versioned SQL migrations, exclusion constraints and partial unique indexes |
+| Auth | Opaque server-side sessions in `HttpOnly` cookies, scrypt password hashing, CSRF protection, role-based access control |
+| Testing | Node's built-in test runner and Supertest against a real PostgreSQL instance |
+| Delivery | GitHub Actions CI, Vercel (serverless) or Docker Compose (self-hosted, with Caddy for HTTPS) |
+
+## Project structure
+
+```text
 popcornpulse/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml              # Automated GitHub Actions deployment to GitHub Pages
-├── server/                         # Modular Express Backend
+├── client/                  React single-page app (npm workspace)
+│   ├── public/              Static assets
+│   └── src/
+│       ├── components/      Reusable UI: layout, movies, booking, reviews, admin charts…
+│       ├── context/         Auth and UI providers (session, toasts, snack tray, dim mode)
+│       ├── lib/             API client, formatting and hooks
+│       ├── pages/           Route screens, including account/, admin/ and auth/
+│       └── styles/          Design tokens, components, pages and the admin console
+├── server/                  REST API (npm workspace)
 │   ├── src/
-│   │   ├── config/                 # Environment configuration & business constants
-│   │   ├── data/
-│   │   │   └── cinemaStore.json    # Persistent JSON data store
-│   │   ├── repositories/           # Data access layer
-│   │   ├── services/               # Domain business logic (movies, bookings, reviews, events)
-│   │   ├── controllers/            # Request handlers with standardized response envelopes
-│   │   ├── routes/                 # Modular Express routers
-│   │   ├── middleware/             # Request logging, error handling, payload validation
-│   │   ├── utils/                  # API response formatting and AppError classes
-│   │   ├── app.js                  # Express application factory
-│   │   └── index.js                # Server entry point
-│   └── package.json
-│
-├── src/                            # Modern React 19 Frontend
-│   ├── components/
-│   │   ├── common/                 # Reusable atomic UI (Badge, Icons, Toast)
-│   │   ├── layout/                 # Navbar, Footer
-│   │   ├── cinema/                 # HeroBanner, MovieCard, MovieFilterBar, TrailerModal
-│   │   ├── booking/                # BookingModal, ShowtimesList
-│   │   ├── concessions/            # ConcessionsMenu
-│   │   ├── community/              # CommunityEvents, PulseReviews
-│   │   ├── analytics/              # CinemaAnalytics
-│   │   └── watchlist/              # WatchlistDrawer
-│   ├── context/                    # CinemaContext global application state
-│   ├── data/
-│   │   └── cinemaCatalog.json      # Structured JSON cinema catalog
-│   ├── services/                   # Resilient API client with offline fallback
-│   ├── App.jsx                     # Root application coordinator
-│   ├── App.css                     # Responsive cinema dark design system
-│   └── main.jsx                    # React DOM entry point
-│
-├── index.html                      # Entry HTML with preloaded typography & metadata
-├── vite.config.js                  # Vite bundler configuration
-└── package.json                    # Project dependencies and build scripts
+│   │   ├── db/              Connection pool, migration runner, SQL migrations
+│   │   ├── jobs/            Maintenance jobs (expired holds, auto-scheduling)
+│   │   ├── lib/             Crypto, validation, mailer, audit log, calendar files
+│   │   ├── middleware/      Security headers, CSRF, sessions, error handling
+│   │   ├── modules/         Route modules: auth, catalog, bookings, community, account, admin
+│   │   ├── services/        Seat layouts and showtime scheduling
+│   │   ├── app.js           Express application
+│   │   └── index.js         HTTP server entry point
+│   ├── scripts/             Migrate, seed, create admin, local database
+│   ├── seed/                Catalogue data
+│   └── test/                Integration tests
+├── api/                     Vercel serverless entry (wraps the Express app)
+├── docker/                  PostgreSQL init script and Caddy config
+├── docs/                    Security and database notes, screenshots
+├── scripts/                 Build helpers
+├── Dockerfile · docker-compose.yml · vercel.json
+└── package.json             Workspace root
 ```
 
----
+## Getting started
 
-## Getting Started
-
-### Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **npm**: v9.0.0 or higher
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AimanCrafts/popcornpulse.git
-   cd popcornpulse
-   ```
-
-2. **Install frontend dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Install backend dependencies:**
-   ```bash
-   cd server
-   npm install
-   cd ..
-   ```
-
-### Running Locally
-
-1. **Start the backend API:**
-   ```bash
-   cd server
-   npm run dev
-   ```
-   *The API will be available at `http://localhost:5000/api`.*
-
-2. **Start the frontend application:**
-   ```bash
-   npm run dev
-   ```
-   *Open `http://localhost:5173` in your browser.*
-
----
-
-## API Reference
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Healthcheck and service uptime status |
-| `GET` | `/api/movies` | List movies with optional search, genre, and status filters |
-| `GET` | `/api/movies/:id` | Fetch movie details with showtimes and reviews |
-| `GET` | `/api/bookings/showtimes` | Fetch showtimes and auditorium seat layouts |
-| `POST` | `/api/bookings/reservations` | Reserve auditorium seats and issue digital ticket |
-| `GET` | `/api/concessions` | Fetch gourmet refreshments and combo menu |
-| `GET` | `/api/events` | List community movie nights and watch parties |
-| `POST` | `/api/events/:id/rsvp` | RSVP for a cinephile community gathering |
-| `GET` | `/api/reviews` | Retrieve multi-axis audience reviews |
-| `POST` | `/api/reviews` | Submit a movie review with weighted Pulse Score |
-| `POST` | `/api/reviews/:id/upvote` | Upvote a community review |
-| `GET` | `/api/stats` | Retrieve platform telemetry and sentiment metrics |
-
----
-
-## Build & Deployment
-
-The application features automated continuous deployment via GitHub Actions:
+**Requirements:** Node.js 22 or newer. You do not need to install PostgreSQL for development: the project runs an embedded PostgreSQL 18 server.
 
 ```bash
-# Build production bundle
-npm run build
+git clone https://github.com/AimanCrafts/popcornpulse.git
+cd popcornpulse
+npm run setup        # install dependencies and create server/.env with random secrets
 
-# Preview production build locally
-npm run preview
+npm run dev:db       # terminal 1: start the local PostgreSQL server
+npm run db:migrate   # terminal 2: create the schema
+npm run db:seed      #             load films, cinemas, showtimes and sample activity
+npm run dev          #             start the API (port 5000) and web app (port 5173)
 ```
 
-When code is pushed to the `main` branch, `.github/workflows/deploy.yml` builds the client application and deploys it directly to GitHub Pages.
+Open <http://localhost:5173>.
 
----
+`db:seed` prints the passwords for the `admin@`, `staff@` and `demo@popcornpulse.local` accounts **once**. To choose them yourself, set `SEED_ADMIN_PASSWORD`, `SEED_STAFF_PASSWORD` and `SEED_DEMO_PASSWORD` before seeding. To start over, run `npm run db:seed -- --reset` (development only).
+
+Emails (verification, password reset, tickets) are written to the API log unless `SMTP_URL` is set.
+
+## Scripts
+
+Run from the repository root.
+
+| Command | Purpose |
+|---|---|
+| `npm run setup` | Install all workspaces and create `server/.env` |
+| `npm run dev` | API and web app with live reload |
+| `npm run dev:db` | Embedded PostgreSQL for local development |
+| `npm run db:migrate` | Apply pending migrations |
+| `npm run db:seed` | Seed an empty database |
+| `npm run db:create-admin -- you@example.com "Your Name"` | Create or promote an administrator |
+| `npm run build` | Production build of the web app (`client/dist`) |
+| `npm run lint` | ESLint across client and server |
+| `npm test` | API integration tests |
+| `npm start` | Start the API in production mode |
+
+## Deployment
+
+### Vercel (recommended)
+
+The repository is ready for Vercel. The web app is served from Vercel's CDN, and the Express API runs as a single serverless function (`api/index.js`). Production builds apply database migrations and seed an empty database automatically. A daily Vercel Cron job runs the maintenance tasks.
+
+1. **Create a PostgreSQL database.** Any managed PostgreSQL works. On Vercel, open *Storage* and add **Neon** (serverless PostgreSQL); use its **pooled** connection string.
+2. **Import the repository** at [vercel.com/new](https://vercel.com/new). The settings come from `vercel.json`, so leave the framework preset as *Other*.
+3. **Set environment variables** (Project → Settings → Environment Variables, scope *Production*):
+
+   | Variable | Value |
+   |---|---|
+   | `NODE_ENV` | `production` |
+   | `APP_ORIGIN` | Your site URL, e.g. `https://popcornpulse.vercel.app` |
+   | `DATABASE_URL` | Pooled PostgreSQL connection string |
+   | `DATABASE_SSL` | `verify-full` |
+   | `DATABASE_POOL_MAX` | `3` |
+   | `TRUST_PROXY` | `1` |
+   | `TICKET_SIGNING_SECRET` | 64 random characters (`openssl rand -hex 32`) |
+   | `CRON_SECRET` | 64 random characters |
+   | `AUTO_SCHEDULE_DAYS` | `7` |
+   | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Your administrator login, created on the first deploy |
+   | `SMTP_URL`, `MAIL_FROM` | Optional: an SMTP provider for real email delivery |
+
+4. **Deploy.** Then sign in with your administrator account and open `/admin`.
+
+For stricter least-privilege access, create a separate DML-only role, set it as `DATABASE_URL`, put the owner connection in `MIGRATION_DATABASE_URL` and the role name in `DB_APP_ROLE`. See [docs/DATABASE.md](docs/DATABASE.md).
+
+### Docker Compose (self-hosted)
+
+`docker-compose.yml` runs PostgreSQL 18 on a private network, the app as a read-only, non-root container, and Caddy with automatic HTTPS.
+
+```bash
+cp .env.example .env          # set your domain and generate the secrets listed inside
+docker compose up -d --build
+docker compose exec app node scripts/create-admin.js you@example.com "Your Name"
+```
+
+## API overview
+
+Base path: `/api/v1`
+
+| Area | Endpoints |
+|---|---|
+| Health | `GET /health` |
+| Auth | `GET /auth/csrf`, `GET /auth/me`, `POST /auth/register`, `/login`, `/logout`, `/verify-email`, `/resend-verification`, `/forgot-password`, `/reset-password` |
+| Catalog | `GET /movies`, `/movies/facets`, `/movies/:slug`, `/showtimes`, `/showtimes/dates`, `/showtimes/:id`, `/showtimes/:id/seats`, `/cinemas`, `/concessions`, `/meta` |
+| Bookings | `POST /bookings` (hold seats), `GET /bookings/:id`, `PUT /bookings/:id/concessions`, `POST /bookings/:id/checkout`, `DELETE /bookings/:id/hold`, `POST /bookings/:id/cancel`, `GET /bookings/:id/calendar.ics` |
+| Community | `GET/POST /reviews`, `PATCH/DELETE /reviews/:id`, `POST/DELETE /reviews/:id/helpful`, `GET /reviews/tags`, `GET /events`, `/events/:slug`, `POST/DELETE /events/:id/rsvp` |
+| Account | `/account/profile`, `/password`, `/sessions`, `/bookings`, `/watchlist`, `/reviews`, `/rsvps`, `/export`, `DELETE /account` |
+| Admin | `/admin/dashboard`, `/checkin`, `/bookings`, `/showtimes`, `/movies`, `/cinemas`, `/auditoriums`, `/seats`, `/concessions`, `/events`, `/reviews`, `/users`, `/audit-logs` |
+
+Successful responses have the shape `{ data, meta? }`, and errors `{ error: { code, message, details?, requestId } }`. State-changing requests require the `X-CSRF-Token` header.
+
+## Security
+
+Highlights:
+
+- **Passwords:** scrypt hashing, a common-password blocklist and account lockout.
+- **Sessions:** opaque, hashed server-side sessions with idle and absolute expiry.
+- **Requests:** CSRF tokens plus Origin and Fetch-Metadata checks, a strict Content Security Policy, and rate limiting.
+- **Database:** a least-privilege database role and parameterised SQL throughout.
+- **Tickets and audit:** HMAC-signed tickets and an append-only audit log.
+
+Details are in [docs/SECURITY.md](docs/SECURITY.md), and the data model is in [docs/DATABASE.md](docs/DATABASE.md).
+
+> **Payments:** checkout uses a sandbox payment provider, so no card data is collected and no one is charged. Connect a PCI-DSS compliant provider (for example Stripe Payment Intents) before selling real tickets.
 
 ## License
 
-This project is licensed under the MIT License.
+[MIT](LICENSE) © 2026 AimanCrafts

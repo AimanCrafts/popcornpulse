@@ -1,110 +1,96 @@
-const helmet = require('helmet');
-const rateLimit = require('express-rate-limit');
-const ApiResponse = require('../utils/response');
+import helmet from 'helmet';
+import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
+import config from '../config.js';
 
-const helmetMiddleware = helmet({
+/**
+ * HTTP security headers. The CSP is strict (no inline scripts, no eval) and
+ * applies to the SPA when the API also serves the client bundle.
+ */
+export const securityHeaders = helmet({
   contentSecurityPolicy: {
+    useDefaults: false,
     directives: {
       defaultSrc: ["'self'"],
+      baseUri: ["'self'"],
       scriptSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-      fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:', 'https://images.unsplash.com', 'https://api.dicebear.com'],
-      frameSrc: ["'self'", 'https://www.youtube.com', 'https://www.youtube-nocookie.com'],
-      connectSrc: ["'self'", 'http://localhost:5000', 'http://localhost:5173']
-    }
+      styleSrc: ["'self'"],
+      fontSrc: ["'self'"],
+      imgSrc: ["'self'", 'data:', 'https:'],
+      connectSrc: ["'self'"],
+      frameSrc: ['https://www.youtube-nocookie.com'],
+      mediaSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+      manifestSrc: ["'self'"],
+      workerSrc: ["'self'"],
+      ...(config.security.cookieSecure ? { upgradeInsecureRequests: [] } : {}),
+    },
   },
-  crossOriginResourcePolicy: { policy: 'cross-origin' },
-  xContentTypeOptions: true,
-  xFrameOptions: { action: 'sameorigin' },
-  referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
+  crossOriginEmbedderPolicy: false, // poster images are hosted on third-party CDNs
+  crossOriginResourcePolicy: { policy: 'same-origin' },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  strictTransportSecurity: config.security.cookieSecure
+    ? { maxAge: 63072000, includeSubDomains: true, preload: false }
+    : false,
+  xFrameOptions: { action: 'deny' },
 });
 
-const apiRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 120,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler: (req, res) => {
-    return ApiResponse.error(
-      res,
-      'Too many requests from this IP address. Please try again after 15 minutes.',
-      429,
-      undefined,
-      'RATE_LIMIT_EXCEEDED'
-    );
-  }
-});
-
-const writeRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler: (req, res) => {
-    return ApiResponse.error(
-      res,
-      'Transaction rate limit exceeded. Please wait a few minutes before submitting again.',
-      429,
-      undefined,
-      'WRITE_LIMIT_EXCEEDED'
-    );
-  }
-});
-
-function sanitizeValue(value) {
-  if (typeof value === 'string') {
-    return value
-      .replace(/\0/g, '')
-      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-      .replace(/javascript\s*:/gi, '')
-      .replace(/on\w+\s*=/gi, '')
-      .trim();
-  }
-  return value;
-}
-
-function sanitizeObject(obj) {
-  if (!obj || typeof obj !== 'object') return obj;
-
-  const forbiddenKeys = ['__proto__', 'constructor', 'prototype'];
-
-  for (const key of Object.keys(obj)) {
-    if (forbiddenKeys.includes(key)) {
-      delete obj[key];
-      continue;
-    }
-
-    if (Array.isArray(obj[key])) {
-      obj[key] = obj[key].map(item => (typeof item === 'object' ? sanitizeObject(item) : sanitizeValue(item)));
-    } else if (typeof obj[key] === 'object' && obj[key] !== null) {
-      obj[key] = sanitizeObject(obj[key]);
-    } else {
-      obj[key] = sanitizeValue(obj[key]);
-    }
-  }
-
-  return obj;
-}
-
-function inputSanitizer(req, res, next) {
-  if (req.body) req.body = sanitizeObject(req.body);
-  if (req.query) req.query = sanitizeObject(req.query);
-  if (req.params) req.params = sanitizeObject(req.params);
-
-  // Prevent HTTP Parameter Pollution on query strings
-  for (const [key, val] of Object.entries(req.query || {})) {
-    if (Array.isArray(val) && val.length > 0) {
-      req.query[key] = val[0];
-    }
-  }
-
+export function permissionsPolicy(_req, res, next) {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
   next();
 }
 
-module.exports = {
-  helmetMiddleware,
-  apiRateLimiter,
-  writeRateLimiter,
-  inputSanitizer
-};
+/** API responses contain personal data: never let shared caches store them. */
+export function noStore(_req, res, next) {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+}
+
+function limiter({ windowMs, limit, message, key }) {
+  return rateLimit({
+    windowMs,
+    limit,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    skip: () => !config.security.rateLimitEnabled,
+    keyGenerator: key || ((req) => ipKeyGenerator(req.ip)),
+    handler: (req, res) => {
+      res.status(429).json({ error: { code: 'RATE_LIMITED', message, requestId: req.id } });
+    },
+  });
+}
+
+const minutes = (n) => n * 60_000;
+
+export const apiLimiter = limiter({
+  windowMs: minutes(5),
+  limit: 600,
+  message: 'Too many requests. Please wait a moment and try again.',
+});
+
+export const loginLimiter = limiter({
+  windowMs: minutes(15),
+  limit: 10,
+  message: 'Too many sign-in attempts. Please wait 15 minutes and try again.',
+  key: (req) => `${ipKeyGenerator(req.ip)}:${String(req.body?.email || '').toLowerCase().slice(0, 254)}`,
+});
+
+export const registerLimiter = limiter({
+  windowMs: minutes(60),
+  limit: 10,
+  message: 'Too many accounts created from this network. Please try again later.',
+});
+
+export const emailActionLimiter = limiter({
+  windowMs: minutes(60),
+  limit: 5,
+  message: 'Too many email requests. Please try again later.',
+});
+
+export const writeLimiter = limiter({
+  windowMs: minutes(10),
+  limit: 120,
+  message: 'You are doing that too often. Please slow down.',
+  key: (req) => (req.user ? `u:${req.user.id}` : ipKeyGenerator(req.ip)),
+});

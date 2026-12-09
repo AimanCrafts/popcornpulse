@@ -1,19 +1,38 @@
 {
-  "name": "popcornpulse-server",
-  "version": "0.1.0",
+  "name": "@popcornpulse/server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PopcornPulse REST API (Express 5 + PostgreSQL).",
+  "type": "module",
   "main": "src/index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "dev": "node src/index.js",
-    "prisma": "prisma",
-    "migrate": "npx prisma migrate dev --name init",
-    "generate": "npx prisma generate"
+    "env:init": "node scripts/init-env.js",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "dev:db": "node scripts/dev-db.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "db:schedule": "node scripts/schedule.js",
+    "db:create-admin": "node scripts/create-admin.js",
+    "test": "node --test --test-concurrency=1 --test-force-exit \"test/**/*.test.js\""
   },
   "dependencies": {
-    "@prisma/client": "^5.10.0",
-    "cors": "^2.8.5",
-    "express": "^4.18.2",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
-    "helmet": "^8.3.0",
-    "prisma": "^5.10.0"
+    "helmet": "^9.0.0",
+    "nodemailer": "^10.6.5",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^18.7.0-beta.19",
+    "supertest": "^7.3.2"
   }
 }

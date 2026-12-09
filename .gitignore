@@ -18,12 +18,16 @@ build/
 .env.production.local
 server/.env
 server/.env.local
+!server/.env.example
+!.env.example
 
-# Database files
+# Deployment
+.vercel
+
+# Local PostgreSQL data, logs and test output
+server/.data/
 *.db
 *.db-journal
-server/prisma/*.db
-server/prisma/*.db-journal
 
 # Logs & Debug
 logs

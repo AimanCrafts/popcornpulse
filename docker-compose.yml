@@ -1,0 +1,76 @@
+# Production-style stack: PostgreSQL 18 + PopcornPulse + Caddy (HTTPS).
+#   cp .env.example .env   # then fill in real secrets
+#   docker compose up -d --build
+#   docker compose exec app node scripts/create-admin.js you@example.com "Your Name"
+# Open https://localhost (Caddy's local CA; trust it or accept the warning).
+name: popcornpulse
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set POSTGRES_SUPERUSER_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      PP_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?set DB_OWNER_PASSWORD in .env}
+      PP_APP_PASSWORD: ${DB_APP_PASSWORD:?set DB_APP_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./docker/postgres/01-roles.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Not published to the host: only the app can reach the database.
+    networks: [backend]
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      APP_ORIGIN: ${APP_ORIGIN:-https://localhost}
+      TRUST_PROXY: uniquelocal
+      DATABASE_URL: postgres://popcornpulse_app:${DB_APP_PASSWORD}@db:5432/popcornpulse
+      MIGRATION_DATABASE_URL: postgres://popcornpulse_owner:${DB_OWNER_PASSWORD}@db:5432/popcornpulse
+      DB_APP_ROLE: popcornpulse_app
+      DATABASE_SSL: disable # private Docker network; use verify-full for a managed/remote database
+      TICKET_SIGNING_SECRET: ${TICKET_SIGNING_SECRET:?set TICKET_SIGNING_SECRET in .env}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-PopcornPulse <no-reply@popcornpulse.local>}
+      AUTO_SCHEDULE_DAYS: ${AUTO_SCHEDULE_DAYS:-14}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [backend, frontend]
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [frontend]
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  backend:
+    internal: true
+  frontend:

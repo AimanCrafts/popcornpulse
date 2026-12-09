@@ -1,28 +1,37 @@
 {
   "name": "popcornpulse",
+  "version": "2.0.0",
   "private": true,
-  "version": "0.0.0",
+  "description": "Cinema discovery and seat reservation platform: React, Express and PostgreSQL.",
+  "license": "MIT",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "server": "node server/src/index.js",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
   },
-  "dependencies": {
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+  "scripts": {
+    "setup": "npm install && npm run env:init -w server",
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:db": "npm run dev:db -w server",
+    "db:migrate": "npm run db:migrate -w server",
+    "db:seed": "npm run db:seed -w server",
+    "db:create-admin": "npm run db:create-admin -w server",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client",
+    "lint": "eslint .",
+    "test": "npm test -w server",
+    "start": "npm start -w server",
+    "vercel-build": "node scripts/vercel-build.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
-    "vite": "^7.3.8"
+    "globals": "^16.5.0"
   }
 }

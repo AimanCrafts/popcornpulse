@@ -1,0 +1,7 @@
+# TLS-terminating reverse proxy. For a real domain, replace the site address
+# (e.g. "tickets.example.com") and Caddy obtains a certificate automatically.
+{$SITE_ADDRESS:localhost} {
+	encode zstd gzip
+	reverse_proxy app:5000
+	header -Server
+}

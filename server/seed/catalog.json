@@ -1,0 +1,765 @@
+{
+  "movies": [
+    {
+      "key": "mov-1",
+      "slug": "dune-part-two",
+      "title": "Dune: Part Two",
+      "tagline": "Long live the fighters.",
+      "synopsis": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the universe, he endeavors to prevent a terrible future.",
+      "posterUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "Way9Dexny3w",
+      "runtimeMinutes": 166,
+      "releaseDate": "2024-03-01",
+      "ageRating": "PG-13",
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Timothée Chalamet",
+        "Zendaya",
+        "Rebecca Ferguson",
+        "Javier Bardem",
+        "Austin Butler"
+      ],
+      "genres": [
+        "Sci-Fi",
+        "Adventure",
+        "Action"
+      ],
+      "status": "now_showing",
+      "isFeatured": true,
+      "criticScore": 93
+    },
+    {
+      "key": "mov-2",
+      "slug": "oppenheimer",
+      "title": "Oppenheimer",
+      "tagline": "The world forever changes.",
+      "synopsis": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II, examining the moral weight of technological breakthrough.",
+      "posterUrl": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "uYPbbksJxIg",
+      "runtimeMinutes": 180,
+      "releaseDate": "2023-07-21",
+      "ageRating": "R",
+      "director": "Christopher Nolan",
+      "cast": [
+        "Cillian Murphy",
+        "Emily Blunt",
+        "Matt Damon",
+        "Robert Downey Jr."
+      ],
+      "genres": [
+        "Biography",
+        "Drama",
+        "History"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 93
+    },
+    {
+      "key": "mov-3",
+      "slug": "spider-man-beyond-the-spider-verse",
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "tagline": "Every universe needs a protector.",
+      "synopsis": "Miles Morales hurtles across the multiverse where he encounters a team of Spider-People charged with protecting its very existence, preparing for the ultimate cosmic collision.",
+      "posterUrl": "https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "cqGjhVJWtEg",
+      "runtimeMinutes": 140,
+      "releaseInDays": 21,
+      "ageRating": "PG",
+      "director": "Joaquim Dos Santos, Kemp Powers",
+      "cast": [
+        "Shameik Moore",
+        "Hailee Steinfeld",
+        "Oscar Isaac",
+        "Daniel Kaluuya"
+      ],
+      "genres": [
+        "Animation",
+        "Action",
+        "Sci-Fi"
+      ],
+      "status": "coming_soon",
+      "isFeatured": true,
+      "criticScore": 96
+    },
+    {
+      "key": "mov-4",
+      "slug": "blade-runner-2049",
+      "title": "Blade Runner 2049",
+      "tagline": "The key to the future is finally unearthed.",
+      "synopsis": "Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.",
+      "posterUrl": "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "gCcx85zbxz4",
+      "runtimeMinutes": 164,
+      "releaseDate": "2017-10-06",
+      "ageRating": "R",
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Ryan Gosling",
+        "Harrison Ford",
+        "Ana de Armas",
+        "Sylvia Hoeks"
+      ],
+      "genres": [
+        "Sci-Fi",
+        "Mystery",
+        "Thriller"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 88
+    },
+    {
+      "key": "mov-5",
+      "slug": "interstellar",
+      "title": "Interstellar",
+      "tagline": "Mankind was born on Earth. It was never meant to die here.",
+      "synopsis": "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft along with a team of researchers to find a new planet for humans.",
+      "posterUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "zSWdZVtXT7E",
+      "runtimeMinutes": 169,
+      "releaseDate": "2014-11-07",
+      "ageRating": "PG-13",
+      "director": "Christopher Nolan",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Jessica Chastain",
+        "Michael Caine"
+      ],
+      "genres": [
+        "Sci-Fi",
+        "Drama",
+        "Adventure"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 87
+    },
+    {
+      "key": "mov-6",
+      "slug": "the-batman-part-ii",
+      "title": "The Batman: Part II",
+      "tagline": "In the shadows of Gotham, justice evolves.",
+      "synopsis": "Bruce Wayne descends deeper into the rotten core of Gotham City as new villains emerge to exploit the flooding and chaos left behind by the Riddler.",
+      "posterUrl": "https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "mqqft2x_Aa4",
+      "runtimeMinutes": 172,
+      "releaseInDays": 45,
+      "ageRating": "PG-13",
+      "director": "Matt Reeves",
+      "cast": [
+        "Robert Pattinson",
+        "Andy Serkis",
+        "Colin Farrell",
+        "Jeffrey Wright"
+      ],
+      "genres": [
+        "Action",
+        "Crime",
+        "Mystery"
+      ],
+      "status": "coming_soon",
+      "isFeatured": false,
+      "criticScore": 91
+    },
+    {
+      "key": "mov-7",
+      "slug": "civil-war",
+      "title": "Civil War",
+      "tagline": "Welcome to the frontline.",
+      "synopsis": "In a near-future dystopian America torn apart by internal conflict, a dedicated team of war-zone journalists race across the fragmented nation to reach the capital before insurgent factions storm the executive grounds.",
+      "posterUrl": "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "aDyQxtg0V2w",
+      "runtimeMinutes": 109,
+      "releaseDate": "2024-04-12",
+      "ageRating": "R",
+      "director": "Alex Garland",
+      "cast": [
+        "Kirsten Dunst",
+        "Wagner Moura",
+        "Cailee Spaeny",
+        "Stephen McKinley Henderson"
+      ],
+      "genres": [
+        "Action",
+        "Thriller",
+        "Drama"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 81
+    },
+    {
+      "key": "mov-8",
+      "slug": "challengers",
+      "title": "Challengers",
+      "tagline": "Her game. Her rules.",
+      "synopsis": "Tashi Duncan, a former tennis prodigy turned uncompromising coach, transforms her husband into a world-renowned grand slam champion. To break his sudden losing streak, she enters him into a challenger tournament against her former lover and his ex-best friend.",
+      "posterUrl": "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "VobTTbg-te0",
+      "runtimeMinutes": 131,
+      "releaseDate": "2024-04-26",
+      "ageRating": "R",
+      "director": "Luca Guadagnino",
+      "cast": [
+        "Zendaya",
+        "Josh O'Connor",
+        "Mike Faist"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Sport"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 88
+    },
+    {
+      "key": "mov-9",
+      "slug": "furiosa-a-mad-max-saga",
+      "title": "Furiosa: A Mad Max Saga",
+      "tagline": "Fire and blood.",
+      "synopsis": "Snatched from the Green Place of Many Mothers as the world crumbles, the young warrior Furiosa falls into the custody of the Great Biker Horde led by Dementus. Sweeping through the Wasteland, she prepares to fight her way back home.",
+      "posterUrl": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "XJMuhwVlca4",
+      "runtimeMinutes": 148,
+      "releaseDate": "2024-05-24",
+      "ageRating": "R",
+      "director": "George Miller",
+      "cast": [
+        "Anya Taylor-Joy",
+        "Chris Hemsworth",
+        "Tom Burke",
+        "Alyla Browne"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "status": "now_showing",
+      "isFeatured": true,
+      "criticScore": 90
+    },
+    {
+      "key": "mov-10",
+      "slug": "alien-romulus",
+      "title": "Alien: Romulus",
+      "tagline": "In space, no one can hear you.",
+      "synopsis": "While scavenging the desolate ruins of a forgotten orbital research station, a brave crew of young space colonists uncover a horrifying bio-weapon and must survive against the apex predator of the cosmos.",
+      "posterUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "x0XDEhP4MQs",
+      "runtimeMinutes": 119,
+      "releaseDate": "2024-08-16",
+      "ageRating": "R",
+      "director": "Fede Álvarez",
+      "cast": [
+        "Cailee Spaeny",
+        "David Jonsson",
+        "Archie Renaux",
+        "Isabela Merced"
+      ],
+      "genres": [
+        "Sci-Fi",
+        "Horror",
+        "Thriller"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 80
+    },
+    {
+      "key": "mov-11",
+      "slug": "poor-things",
+      "title": "Poor Things",
+      "tagline": "She's like nothing you've ever seen.",
+      "synopsis": "The extraordinary tale of Bella Baxter, a young Victorian woman resurrected by an eccentric scientist. Free from societal prejudice, she embarks on a dizzying whirlwind adventure across continents in search of liberation.",
+      "posterUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "RlbR5N6veqw",
+      "runtimeMinutes": 141,
+      "releaseDate": "2023-12-08",
+      "ageRating": "R",
+      "director": "Yorgos Lanthimos",
+      "cast": [
+        "Emma Stone",
+        "Mark Ruffalo",
+        "Willem Dafoe",
+        "Ramy Youssef"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Sci-Fi"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 92
+    },
+    {
+      "key": "mov-12",
+      "slug": "past-lives",
+      "title": "Past Lives",
+      "tagline": "In-Yun: Two souls destined to cross paths.",
+      "synopsis": "Nora and Hae Sung, childhood sweethearts in Seoul, are separated when Nora's family leaves for North America. Two decades later, they reunite in New York for one unforgettable week confronting destiny and choice.",
+      "posterUrl": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "kA244xewjcI",
+      "runtimeMinutes": 106,
+      "releaseDate": "2023-06-02",
+      "ageRating": "PG-13",
+      "director": "Celine Song",
+      "cast": [
+        "Greta Lee",
+        "Teo Yoo",
+        "John Magaro"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 96
+    },
+    {
+      "key": "mov-13",
+      "slug": "deadpool-and-wolverine",
+      "title": "Deadpool & Wolverine",
+      "tagline": "Everyone deserves a happy ending.",
+      "synopsis": "Wade Wilson's quiet retirement from superheroics is abruptly shattered when the Time Variance Authority draws him into a timeline-threatening crisis, forcing him to team up with a surly, battle-hardened Wolverine.",
+      "posterUrl": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "73_1biulkYk",
+      "runtimeMinutes": 128,
+      "releaseDate": "2024-07-26",
+      "ageRating": "R",
+      "director": "Shawn Levy",
+      "cast": [
+        "Ryan Reynolds",
+        "Hugh Jackman",
+        "Emma Corrin",
+        "Matthew Macfadyen"
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Sci-Fi"
+      ],
+      "status": "now_showing",
+      "isFeatured": true,
+      "criticScore": 78
+    },
+    {
+      "key": "mov-14",
+      "slug": "the-boy-and-the-heron",
+      "title": "The Boy and the Heron",
+      "tagline": "Where death comes to an end, life finds a new beginning.",
+      "synopsis": "During World War II, young Mahito moves to the countryside after tragic loss. After encountering a mysterious talking grey heron, he enters a wondrous subterranean realm bridging life and death.",
+      "posterUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "t5khm-VjEu4",
+      "runtimeMinutes": 124,
+      "releaseDate": "2023-12-08",
+      "ageRating": "PG-13",
+      "director": "Hayao Miyazaki",
+      "cast": [
+        "Soma Santoki",
+        "Masaki Suda",
+        "Aimyon",
+        "Yoshino Kimura"
+      ],
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy"
+      ],
+      "status": "now_showing",
+      "isFeatured": false,
+      "criticScore": 97
+    },
+    {
+      "key": "mov-15",
+      "slug": "gladiator-ii",
+      "title": "Gladiator II",
+      "tagline": "What we do in life echoes in eternity.",
+      "synopsis": "Decades following Maximus' heroic sacrifice, Lucius is forced into slavery and the gladiatorial arena after his homeland falls to tyrannical co-emperors. Harnessing rage and Roman destiny, he fights to restore the soul of Rome.",
+      "posterUrl": "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=800&q=80",
+      "backdropUrl": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1600&q=80",
+      "trailerYoutubeId": "4rgYUipGJNo",
+      "runtimeMinutes": 148,
+      "releaseInDays": 12,
+      "ageRating": "R",
+      "director": "Ridley Scott",
+      "cast": [
+        "Paul Mescal",
+        "Pedro Pascal",
+        "Denzel Washington",
+        "Connie Nielsen"
+      ],
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama"
+      ],
+      "status": "coming_soon",
+      "isFeatured": false,
+      "criticScore": 84
+    }
+  ],
+  "concessions": [
+    {
+      "name": "Truffle Butter Gourmet Popcorn",
+      "description": "Freshly popped artisan corn tossed in black truffle oil and aged sea salt.",
+      "category": "Popcorn",
+      "priceCents": 950,
+      "calories": 450,
+      "dietary": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "badge": "Bestseller",
+      "imageUrl": "https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 0
+    },
+    {
+      "name": "Classic Movie Night Tub",
+      "description": "Golden warm corn drenched in rich melted butter sauce. Free refill included!",
+      "category": "Popcorn",
+      "priceCents": 750,
+      "calories": 520,
+      "dietary": [
+        "Vegetarian"
+      ],
+      "badge": "Classic",
+      "imageUrl": "https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 1
+    },
+    {
+      "name": "The Cinephile Duo Combo",
+      "description": "1 Large Popcorn Tub + 2 Craft Sodas of your choice + 1 Box of Sour Strips.",
+      "category": "Combos",
+      "priceCents": 1650,
+      "calories": 980,
+      "dietary": [
+        "Popular Combo"
+      ],
+      "badge": "Save 25%",
+      "imageUrl": "https://images.unsplash.com/photo-1512149177596-f817c7ef5d4c?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 2
+    },
+    {
+      "name": "Blue Raspberry Frost ICEE",
+      "description": "Sub-zero frozen slushie with an electric blue raspberry blast.",
+      "category": "Beverages",
+      "priceCents": 550,
+      "calories": 180,
+      "dietary": [
+        "Vegan",
+        "Gluten-Free"
+      ],
+      "badge": "Chilled",
+      "imageUrl": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 3
+    },
+    {
+      "name": "Bavarian Warm Pretzel with Beer Cheese",
+      "description": "Fresh stone-baked soft pretzel sprinkled with coarse salt and sharp cheddar dip.",
+      "category": "Snacks",
+      "priceCents": 800,
+      "calories": 420,
+      "dietary": [
+        "Vegetarian"
+      ],
+      "badge": "Hot & Fresh",
+      "imageUrl": "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 4
+    },
+    {
+      "name": "Smoked Jalapeño Cheddar Nachos",
+      "description": "Crispy stone-ground artisan tortilla chips with melted smoked cheddar and roasted jalapeño salsa.",
+      "category": "Snacks",
+      "priceCents": 850,
+      "calories": 510,
+      "dietary": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "badge": "Chef Special",
+      "imageUrl": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 5
+    },
+    {
+      "name": "Sea Salt Caramel Drizzle Popcorn",
+      "description": "Kettle-popped jumbo kernels tossed in small-batch copper kettle caramel and Maldon sea salt flakes.",
+      "category": "Popcorn",
+      "priceCents": 900,
+      "calories": 490,
+      "dietary": [
+        "Vegetarian",
+        "Gluten-Free"
+      ],
+      "badge": "Sweet & Salty",
+      "imageUrl": "https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 6
+    },
+    {
+      "name": "Cold Brew Citrus Espresso Tonic",
+      "description": "Double-shot single origin cold brew poured over sparkling tonic water with expressed orange oil.",
+      "category": "Beverages",
+      "priceCents": 600,
+      "calories": 45,
+      "dietary": [
+        "Vegan",
+        "Low Calorie"
+      ],
+      "badge": "Craft Soda",
+      "imageUrl": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 7
+    },
+    {
+      "name": "Cinnamon Sugar Churro Bites",
+      "description": "Golden fried Spanish churro poppers coated in Saigon cinnamon and served with dark chocolate dip.",
+      "category": "Snacks",
+      "priceCents": 750,
+      "calories": 460,
+      "dietary": [
+        "Vegetarian"
+      ],
+      "badge": "Warm Pastry",
+      "imageUrl": "https://images.unsplash.com/photo-1624300629298-e9de39c13be5?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 8
+    },
+    {
+      "name": "VIP Director's Charcuterie & Sliders",
+      "description": "Two prime wagyu beef brioche sliders, artisanal cured meats, aged gouda, and a mini truffle popcorn cup.",
+      "category": "Combos",
+      "priceCents": 2200,
+      "calories": 890,
+      "dietary": [
+        "Signature VIP Dish"
+      ],
+      "badge": "VIP Lounge",
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80",
+      "sortOrder": 9
+    }
+  ],
+  "events": [
+    {
+      "slug": "interstellar-10th-anniversary-70mm-community-marathon",
+      "title": "Interstellar: 10th Anniversary 70mm Community Marathon",
+      "description": "Join fellow space and Nolan enthusiasts for an exclusive 70mm screening preceded by a live astrophysics introduction and free specialty popcorn for attendees.",
+      "movieKey": "mov-5",
+      "cinemaKey": "downtown",
+      "venue": "IMAX Grand Theater, Downtown",
+      "host": "Metropolis Cinephile Society",
+      "startsInDays": 4,
+      "localTime": "20:00",
+      "capacity": 220,
+      "badge": "Official Watch Party",
+      "bannerUrl": "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "slug": "cyberpunk-cinema-night-blade-runner-and-synthwave-social",
+      "title": "Cyberpunk Cinema Night: Blade Runner & Synthwave Social",
+      "description": "Neon dress code encouraged! Special synthwave DJ set in the lounge before screening the 4K Dolby remaster of Blade Runner 2049.",
+      "movieKey": "mov-4",
+      "cinemaKey": "uptown",
+      "venue": "Neon Underground Cinema Lounge",
+      "host": "Retro-Future Film Club",
+      "startsInDays": 9,
+      "localTime": "21:30",
+      "capacity": 120,
+      "badge": "Thematic Event",
+      "bannerUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "slug": "denis-villeneuve-sci-fi-masterclass-and-double-feature",
+      "title": "Denis Villeneuve Sci-Fi Masterclass & Double Feature",
+      "description": "Back-to-back screening of Dune Part One & Two followed by an open panel discussion on practical effects, sound mixing, and IMAX aspect ratio switches.",
+      "movieKey": "mov-1",
+      "cinemaKey": "downtown",
+      "venue": "PopcornPulse Screening Room 3",
+      "host": "Film Directors Guild Alliance",
+      "startsInDays": 5,
+      "localTime": "16:00",
+      "capacity": 150,
+      "badge": "Limited Seats",
+      "bannerUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "slug": "hayao-miyazaki-moonlight-retrospective-and-tea-tasting",
+      "title": "Hayao Miyazaki Moonlight Retrospective & Tea Tasting",
+      "description": "An enchanting evening featuring traditional Japanese matcha tasting followed by the Academy Award-winning hand-drawn masterpiece on the big screen.",
+      "movieKey": "mov-14",
+      "cinemaKey": "downtown",
+      "venue": "Grand Animation Stage, Downtown",
+      "host": "Studio Ghibli Fan Society",
+      "startsInDays": 11,
+      "localTime": "19:00",
+      "capacity": 140,
+      "badge": "Cultural Showcase",
+      "bannerUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      "slug": "mad-max-wasteland-marathon-fury-road-and-furiosa-in-4dx",
+      "title": "Mad Max Wasteland Marathon: Fury Road & Furiosa in 4DX",
+      "description": "Feel every explosion, dust storm, and war rig drift with full pneumatic seat motion, wind machines, and ambient pyrotechnic atmosphere effects.",
+      "movieKey": "mov-9",
+      "cinemaKey": "uptown",
+      "venue": "4DX Extreme Motion Theater",
+      "host": "High-Octane Cinema Club",
+      "startsInDays": 10,
+      "localTime": "18:30",
+      "capacity": 100,
+      "badge": "Motion Simulator",
+      "bannerUrl": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80"
+    }
+  ],
+  "reviews": [
+    {
+      "movieKey": "mov-1",
+      "userName": "Elena Vance",
+      "ratings": {
+        "story": 5,
+        "visuals": 5,
+        "sound": 5,
+        "entertainment": 5
+      },
+      "headline": "A cinematic triumph that will define modern science fiction for decades.",
+      "body": "Villeneuve has delivered a monumental opera of scale and intimacy. The sandworm riding sequence in IMAX 70mm rattles every cell in your chest. Zimmer's percussion and sound design deserve all accolades.",
+      "containsSpoilers": false,
+      "tags": [
+        "Must Watch in IMAX",
+        "Masterpiece",
+        "Oscar Contender"
+      ],
+      "helpfulCount": 42
+    },
+    {
+      "movieKey": "mov-2",
+      "userName": "Marcus Thorne",
+      "ratings": {
+        "story": 5,
+        "visuals": 5,
+        "sound": 4,
+        "entertainment": 4
+      },
+      "headline": "Intense, terrifyingly psychological examination of human ambition.",
+      "body": "The Trinity test scene is pure quiet dread followed by devastating sonic shock. Cillian Murphy conveys whole monologues solely with his piercing blue eyes.",
+      "containsSpoilers": false,
+      "tags": [
+        "Chilling",
+        "Flawless Acting",
+        "Historic"
+      ],
+      "helpfulCount": 29
+    },
+    {
+      "movieKey": "mov-5",
+      "userName": "Sophia Lin",
+      "ratings": {
+        "story": 5,
+        "visuals": 5,
+        "sound": 5,
+        "entertainment": 5
+      },
+      "headline": "Hans Zimmer's organ score alone makes this timeless.",
+      "body": "Watched the 10th anniversary screening at PopcornPulse. The docking sequence still holds the entire theater in absolute breathless silence.",
+      "containsSpoilers": false,
+      "tags": [
+        "Emotional",
+        "Pure Cinema",
+        "Soundtrack Gold"
+      ],
+      "helpfulCount": 68
+    },
+    {
+      "movieKey": "mov-8",
+      "userName": "Julian Rossi",
+      "ratings": {
+        "story": 5,
+        "visuals": 5,
+        "sound": 5,
+        "entertainment": 5
+      },
+      "headline": "A pulse-pounding, kinetic spectacle driven by pure sexual tension and techno beats.",
+      "body": "Trent Reznor and Atticus Ross created the score of the year. The tennis rallies are filmed like high-stakes combat encounters. Zendaya commands every single frame with total authority.",
+      "containsSpoilers": false,
+      "tags": [
+        "Soundtrack Gold",
+        "Masterpiece",
+        "Instant Classic"
+      ],
+      "helpfulCount": 38
+    },
+    {
+      "movieKey": "mov-12",
+      "userName": "Chloe Tremblay",
+      "ratings": {
+        "story": 5,
+        "visuals": 5,
+        "sound": 4,
+        "entertainment": 4
+      },
+      "headline": "A poignant, heart-wrenching meditation on choices and parallel destinies.",
+      "body": "Celine Song's screenplay is one of the most honest depictions of immigrant longing and missed connections ever put to celluloid. The silence at the street corner in the final scene is unforgettable.",
+      "containsSpoilers": false,
+      "tags": [
+        "Emotional",
+        "Masterpiece",
+        "Oscar Contender"
+      ],
+      "helpfulCount": 51
+    },
+    {
+      "movieKey": "mov-10",
+      "userName": "Derek Hayes",
+      "ratings": {
+        "story": 4,
+        "visuals": 5,
+        "sound": 5,
+        "entertainment": 5
+      },
+      "headline": "Back to claustrophobic horror basics with incredible practical effects.",
+      "body": "Fede Álvarez brought back the tactile dread of the 1979 original. The pulse rifle audio and facehugger movements in zero gravity are exhilarating. Best experienced in Dolby Cinema with full surround sound.",
+      "containsSpoilers": false,
+      "tags": [
+        "Stunning Visuals",
+        "Must Watch in IMAX"
+      ],
+      "helpfulCount": 33
+    },
+    {
+      "movieKey": "mov-14",
+      "userName": "Kenji Sato",
+      "ratings": {
+        "story": 5,
+        "visuals": 5,
+        "sound": 5,
+        "entertainment": 4
+      },
+      "headline": "Miyazaki's introspective farewell masterpiece.",
+      "body": "A surreal, deeply autobiographical journey through mourning, artistry, and the burdens we pass to the next generation. The hand-drawn animation feels alive in a way digital media rarely captures.",
+      "containsSpoilers": false,
+      "tags": [
+        "Masterpiece",
+        "Instant Classic",
+        "Stunning Visuals"
+      ],
+      "helpfulCount": 74
+    }
+  ]
+}
