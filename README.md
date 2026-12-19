@@ -8,6 +8,8 @@
 
 Browse what's showing, pick your exact seats on a live auditorium map, pre-order snacks, pay, and walk in with a QR ticket. Cinema staff run the whole operation from a built-in back office.
 
+**[Live site: popcornpulse.vercel.app](https://popcornpulse.vercel.app)**
+
 [![CI](https://github.com/AimanCrafts/popcornpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/AimanCrafts/popcornpulse/actions/workflows/ci.yml)
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
