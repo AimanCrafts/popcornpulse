@@ -73,7 +73,13 @@ export async function setupTestEnvironment() {
       await poolMod.closePool();
       if (embedded) {
         await embedded.stop();
-        fs.rmSync(embeddedDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+        try {
+          fs.rmSync(embeddedDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+        } catch (err) {
+          // Windows can keep a handle on the data directory briefly after shutdown; it lives
+          // in the OS temp folder, so leaving it behind must not fail the suite.
+          if (err.code !== 'EBUSY' && err.code !== 'EPERM') throw err;
+        }
       } else {
         const a = new pg.Client({ connectionString: adminUrl });
         await a.connect();

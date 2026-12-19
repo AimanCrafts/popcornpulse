@@ -15,6 +15,8 @@ Browse what's showing, pick your exact seats on a live auditorium map, pre-order
 ![Node 22+](https://img.shields.io/badge/Node.js-22%2B-5fa04e?logo=nodedotjs&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAimanCrafts%2Fpopcornpulse&project-name=popcornpulse&repository-name=popcornpulse&env=TICKET_SIGNING_SECRET%2CCRON_SECRET%2CSEED_ADMIN_EMAIL%2CSEED_ADMIN_PASSWORD&envDescription=Two%20random%20secrets%20of%20at%20least%2032%20characters%2C%20plus%20the%20email%20and%20password%20for%20your%20administrator%20account.&envLink=https%3A%2F%2Fgithub.com%2FAimanCrafts%2Fpopcornpulse%23deploy-to-vercel&products=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%5D)
+
 </div>
 
 ![PopcornPulse home page](docs/screenshots/home.png)
@@ -149,29 +151,35 @@ Run from the repository root.
 
 ## Deployment
 
-### Vercel (recommended)
+### Deploy to Vercel
 
-The repository is ready for Vercel. The web app is served from Vercel's CDN, and the Express API runs as a single serverless function (`api/index.js`). Production builds apply database migrations and seed an empty database automatically. A daily Vercel Cron job runs the maintenance tasks.
+The repository is ready for Vercel. The web app is served from Vercel's CDN and the Express API runs as a single serverless function (`api/index.js`). Production builds apply database migrations and seed an empty database automatically, and a daily Vercel Cron job runs the maintenance tasks.
 
-1. **Create a PostgreSQL database.** Any managed PostgreSQL works. On Vercel, open *Storage* and add **Neon** (serverless PostgreSQL); use its **pooled** connection string.
-2. **Import the repository** at [vercel.com/new](https://vercel.com/new). The settings come from `vercel.json`, so leave the framework preset as *Other*.
-3. **Set environment variables** (Project → Settings → Environment Variables, scope *Production*):
+**One click:** the **Deploy with Vercel** button above creates the project, provisions a Neon PostgreSQL database and asks for the four values below.
+
+**From this repository:**
+
+1. Import the repository at [vercel.com/new](https://vercel.com/new). Settings come from `vercel.json`, so leave the framework preset as *Other*.
+2. Open the project's **Storage** tab, add **Neon** (serverless PostgreSQL) and connect it to all environments. This sets `DATABASE_URL` and `DATABASE_URL_UNPOOLED`.
+3. Add these environment variables under **Settings → Environment Variables**:
 
    | Variable | Value |
    |---|---|
-   | `NODE_ENV` | `production` |
-   | `APP_ORIGIN` | Your site URL, e.g. `https://popcornpulse.vercel.app` |
-   | `DATABASE_URL` | Pooled PostgreSQL connection string |
-   | `DATABASE_SSL` | `verify-full` |
-   | `DATABASE_POOL_MAX` | `3` |
-   | `TRUST_PROXY` | `1` |
-   | `TICKET_SIGNING_SECRET` | 64 random characters (`openssl rand -hex 32`) |
-   | `CRON_SECRET` | 64 random characters |
-   | `AUTO_SCHEDULE_DAYS` | `7` |
-   | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | Your administrator login, created on the first deploy |
-   | `SMTP_URL`, `MAIL_FROM` | Optional: an SMTP provider for real email delivery |
+   | `TICKET_SIGNING_SECRET` | At least 32 random characters, e.g. `openssl rand -hex 32` |
+   | `CRON_SECRET` | At least 32 random characters (a different value) |
+   | `SEED_ADMIN_EMAIL` | Email address for your administrator account |
+   | `SEED_ADMIN_PASSWORD` | A strong password for that account (12+ characters) |
 
-4. **Deploy.** Then sign in with your administrator account and open `/admin`.
+4. Redeploy, then sign in with your administrator account and open `/admin`.
+
+On Vercel the API fills in sensible defaults: production mode, HTTPS origin from the project's production domain, verified TLS to the database, a small connection pool for serverless, and migrations over Neon's direct connection. Optional overrides:
+
+| Variable | Purpose |
+|---|---|
+| `APP_ORIGIN` | Your custom domain, e.g. `https://tickets.example.com` |
+| `SMTP_URL`, `MAIL_FROM` | An SMTP provider for real email delivery (otherwise emails go to the function log) |
+| `AUTO_SCHEDULE_DAYS` | How many days of showtimes to keep scheduled ahead (default `7`) |
+| `CURRENCY`, `BOOKING_FEE_CENTS`, `BOOKING_HOLD_MINUTES` | Commercial settings, see `server/.env.example` |
 
 For stricter least-privilege access, create a separate DML-only role, set it as `DATABASE_URL`, put the owner connection in `MIGRATION_DATABASE_URL` and the role name in `DB_APP_ROLE`. See [docs/DATABASE.md](docs/DATABASE.md).
 

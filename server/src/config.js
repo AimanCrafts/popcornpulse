@@ -28,6 +28,29 @@ function loadDotEnv(file) {
 
 if (process.env.NODE_ENV !== 'test') loadDotEnv(path.join(serverRoot, '.env'));
 
+/**
+ * Platform defaults for Vercel, so a new project only needs its secrets and a database.
+ * Anything set explicitly in the project's environment variables still wins.
+ */
+function applyVercelDefaults(env) {
+  if (!env.VERCEL) return;
+  const defaults = {
+    NODE_ENV: 'production',
+    TRUST_PROXY: '1',
+    DATABASE_SSL: 'verify-full',
+    DATABASE_POOL_MAX: '3',
+    AUTO_SCHEDULE_DAYS: '7',
+  };
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) defaults.APP_ORIGIN = `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  // Migrations hold a session-level advisory lock, which needs a direct (unpooled) connection.
+  if (env.DATABASE_URL_UNPOOLED) defaults.MIGRATION_DATABASE_URL = env.DATABASE_URL_UNPOOLED;
+  for (const [key, value] of Object.entries(defaults)) {
+    if (!env[key]) env[key] = value;
+  }
+}
+
+applyVercelDefaults(process.env);
+
 const bool = (def) =>
   z
     .enum(['true', 'false', '1', '0', 'yes', 'no'])
@@ -105,6 +128,12 @@ function buildConfig() {
   const allowedOrigins = new Set([appOrigin]);
   for (const o of (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)) {
     allowedOrigins.add(new URL(o).origin);
+  }
+  // A Vercel deployment is also reachable on its own deployment and branch URLs.
+  if (process.env.VERCEL) {
+    for (const host of [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]) {
+      if (host) allowedOrigins.add(`https://${host}`);
+    }
   }
 
   let trustProxy = env.TRUST_PROXY;
